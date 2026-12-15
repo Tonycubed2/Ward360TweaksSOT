@@ -1,0 +1,39 @@
+[size=5][b][color=#00ffff]Ward 360 Tweaks SOT[/color][/b][/size]
+
+A patch for [url=https://www.nexusmods.com/skyrimspecialedition/mods/156225]360 Ward[/url] by Averoze, used with [url=https://www.nexusmods.com/skyrimspecialedition/mods/153401]Perfectly Valid Wards[/url].
+
+[size=4][b][color=#00ffff]What it does[/color][/b][/size]
+[list]
+[*][b]MCM slider "360 shield at level"[/b] (default 50): the Restoration level at which your wards become the full 360° sphere. Below that level the ward is the standard front-facing shield.
+[*][b]Blocking follows the shield:[/b] below the level, the ward only blocks hits that come from the front. Hits from the sides and behind get through. At or above the level it blocks from every side.
+[*][b]Works for NPCs too:[/b] every actor is checked on their own Restoration skill, so low-level mages have a front shield and master mages a full sphere.
+[*][b]Scroll of 360 Ward:[/b] always casts the full sphere. Mage-type NPCs (Mage, Wizard, Conjurer, Necromancer and similar) have a 15% chance to carry one (SPID).
+[/list]
+
+[size=4][b][color=#00ffff]Requirements[/color][/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/156225]360 Ward[/url] version 6 (install its Perfectly Valid Wards INI option)
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/153401]Perfectly Valid Wards[/url] 3.0.2
+[*]SKSE, Address Library for SKSE Plugins, SkyUI, Spell Perk Item Distributor (SPID)
+[/list]
+
+[size=4][b][color=#00ffff]Install[/color][/b][/size]
+Install with your mod manager. Load order: 360 Ward, then this patch. In MO2's left pane, put 360 Ward below Perfectly Valid Wards so 360 Ward's INI wins.
+
+[size=4][b][color=#00ffff]Settings[/color][/b][/size]
+[list]
+[*][b]In game:[/b] MCM > 360 Ward Tweaks > "360 shield at level".
+[*][b]Front shield width:[/b] SKSE\Plugins\SOTWardAngle.ini, fFrontAngle = degrees either side of straight ahead (10-180). Default 90 = the front half.
+[/list]
+
+[size=4][b][color=#00ffff]Known limits[/color][/b][/size]
+[list]
+[*]SOTWardAngle.dll changes Perfectly Valid Wards' angle check in memory and is matched to Perfectly Valid Wards 3.0.2. If a later Perfectly Valid Wards update changes that code, the DLL does nothing and says so in Documents\My Games\Skyrim Special Edition\SKSE\SOTWardAngle.log. Until it is updated, wards then block from every side at every level.
+[*]Only the Lesser, Steadfast and Greater ward spells get the level split. Other wards (for example Mysticism's extra wards, or Spellbreaker) stay full 360°.
+[/list]
+
+[size=4][b][color=#00ffff]Source[/color][/b][/size]
+[url=https://github.com/Tonycubed2/Ward360TweaksSOT]github.com/Tonycubed2/Ward360TweaksSOT[/url]
+
+[size=4][b][color=#00ffff]Credits[/color][/b][/size]
+Averoze for 360 Ward, kittytail for the original ward mesh, and the author of Perfectly Valid Wards.

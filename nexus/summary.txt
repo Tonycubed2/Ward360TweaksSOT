@@ -1,0 +1,1 @@
+Pick the Restoration level where 360 Ward's full sphere starts (MCM slider). Below it the ward is a front-facing shield that only blocks hits from the front; at or above it, it blocks from every side. Works per actor, so NPC mages follow their own skill. Adds a Scroll of 360 Ward for mage NPCs.

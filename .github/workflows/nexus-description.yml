@@ -1,0 +1,39 @@
+name: Update Nexus page text
+
+# Runs by itself when nexus/description.bbcode or nexus/summary.txt changes on main, and sends both to the
+# mod page (Nexus API: PATCH /mods/{id}). Manual run (Actions tab -> Run workflow) still works as a fallback.
+# Needs the NEXUSMODS_API_KEY secret in the "nexus" environment (same as the upload workflow).
+
+on:
+  push:
+    branches: [main]
+    paths: [nexus/description.bbcode, nexus/summary.txt]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    environment: nexus
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Send description and summary
+        env:
+          KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          MOD_ID: "7318624429034"
+        run: |
+          if [ -z "$KEY" ]; then echo "::error::Secret NEXUSMODS_API_KEY is missing in the nexus environment"; exit 1; fi
+          summary="$(tr -d '\r' < nexus/summary.txt | tr '\n' ' ' | sed 's/  */ /g; s/ $//')"
+          if [ ${#summary} -gt 350 ]; then echo "::error::summary.txt is ${#summary} characters (limit 350)"; exit 1; fi
+          body=$(jq -n --arg s "$summary" --rawfile d nexus/description.bbcode '{summary: $s, description: ($d | gsub("\r"; ""))}')
+          code=$(curl -sS -o resp.json -w '%{http_code}' -X PATCH \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -H "User-Agent: Ward360TweaksSOT-release" \
+            --data "$body" "https://api.nexusmods.com/v3/mods/$MOD_ID")
+          echo "HTTP $code"; cat resp.json 2>/dev/null; echo
+          if [ "$code" != "204" ]; then echo "::error::Nexus refused the page update (HTTP $code): $(head -c 300 resp.json)"; exit 1; fi
