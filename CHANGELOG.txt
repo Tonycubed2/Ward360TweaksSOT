@@ -1,0 +1,4 @@
+Works with 360 Ward version 6 and Perfectly Valid Wards 3.0.2 (both now required at those versions).
+Fixed: below the MCM Restoration level the ward looked front-facing but still blocked hits from behind. It now only blocks hits from the front until you reach the level, then blocks from every side.
+The fix works per actor, so NPC mages follow their own Restoration skill.
+New SKSE/Plugins/SOTWardAngle.ini: fFrontAngle sets how far the front-facing ward reaches (default 90 = the front half).
