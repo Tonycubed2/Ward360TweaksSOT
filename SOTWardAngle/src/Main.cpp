@@ -1,3 +1,9 @@
+// SOTWardAngle - part of Ward 360 Tweaks SOT by tonycubed2
+// Copyright (C) 2026 tonycubed2
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Licensed under the GNU GPL version 3 or later (see licenses/COPYING-GPL-3.0.txt), as required by
+// CommonLibSSE-NG, which this plugin links. Source: https://github.com/Tonycubed2/Ward360TweaksSOT
+
 #include "PCH.h"
 
 // SOT Ward Angle, by tonycubed2. Part of Ward 360 Tweaks SOT.

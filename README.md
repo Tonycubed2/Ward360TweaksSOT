@@ -42,6 +42,10 @@ Perfectly Valid Wards uses one global blocking angle for every ward. `SOTWardAng
 | `VERSION` | Version number shown on Nexus |
 | `CHANGELOG.txt` | Changelog posted to Nexus, one line per change |
 
+## License
+
+`SOTWardAngle.dll` and its source are GPL-3.0-or-later (required by CommonLibSSE-NG, which it links). See `LICENSES.txt` for every part of the mod, third-party notices and the Corresponding Source. AI use is described in `nexus/ai-disclosure.txt`.
+
 ## Credits
 
 Averoze for 360 Ward, kittytail for the original ward mesh, and the Perfectly Valid Wards author.

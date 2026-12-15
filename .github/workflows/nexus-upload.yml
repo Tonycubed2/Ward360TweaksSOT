@@ -94,7 +94,7 @@ jobs:
         run: |
           if [ ! -f "$ZIP" ]; then echo "::error::$ZIP is not in the repository"; exit 1; fi
           unzip -l "$ZIP"
-          for f in 360WardTweaksSOT.esp SKSE/Plugins/SOTWardAngle.dll SKSE/Plugins/SOTWardAngle.ini; do
+          for f in 360WardTweaksSOT.esp SKSE/Plugins/SOTWardAngle.dll SKSE/Plugins/SOTWardAngle.ini Licenses/Ward360TweaksSOT/LICENSES.txt Licenses/Ward360TweaksSOT/COPYING-GPL-3.0.txt; do
             unzip -l "$ZIP" | grep -q " $f\$" || { echo "::error::$f is missing from $ZIP - not uploading"; exit 1; }
           done
           cp "$ZIP" Ward360TweaksSOT.zip

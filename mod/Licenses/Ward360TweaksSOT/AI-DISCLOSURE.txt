@@ -1,0 +1,25 @@
+How AI was used in Ward 360 Tweaks SOT
+
+Category: AI-Generated Content (code), plus AI-assisted text.
+
+Version 5 and later were made with the help of Claude, an AI assistant by Anthropic. I directed the work, chose what the mod should do, and approved every change before release.
+
+What the AI did:
+- Compared 360 Ward version 4 and version 6 file by file to confirm the update did not break this patch.
+- Read the Perfectly Valid Wards plugin in a disassembler to find how it decides the blocking angle.
+- Wrote the C++ source of SOTWardAngle.dll, the SKSE plugin that makes wards front-facing below the MCM Restoration level and full 360 degrees at or above it. The full source is public on GitHub under the GPL-3.0.
+- Wrote the README, the mod page description, the changelog, the license notices and the GitHub upload workflows.
+
+What was not made by AI:
+- The original patch from 2025: the ESP, the MCM menu and its script, the Scroll of 360 Ward and its SPID distribution.
+- The ward mesh, which is Bethesda's original ward mesh from Skyrim.
+- No AI-generated textures, models, voices, sounds, music or images are included.
+
+How it was checked:
+- The DLL was built on my own PC from the published source.
+- Every claim about how 360 Ward and Perfectly Valid Wards behave was checked against their actual files before the code was written.
+
+Other authors' files:
+- No files from 360 Ward (Averoze) or Perfectly Valid Wards (GabonZ) are included or changed. SOTWardAngle.dll only adjusts Perfectly Valid Wards' angle check in memory while the game runs.
+
+Source: https://github.com/Tonycubed2/Ward360TweaksSOT
