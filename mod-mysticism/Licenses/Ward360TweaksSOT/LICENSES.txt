@@ -1,0 +1,78 @@
+Ward 360 Tweaks SOT - licenses, permissions and credits
+=======================================================
+
+Author: tonycubed2
+Nexus:  https://www.nexusmods.com/skyrimspecialedition/mods/156650
+Source: https://github.com/Tonycubed2/Ward360TweaksSOT
+
+This mod has two parts with different terms.
+
+
+1. SOTWardAngle.dll (SKSE\Plugins\SOTWardAngle.dll) and its source
+-------------------------------------------------------------------
+Copyright (C) 2026 tonycubed2.
+
+License: GNU General Public License version 3 or (at your option) any later
+version (GPL-3.0-or-later). Full text: COPYING-GPL-3.0.txt.
+
+Why: the DLL is built with CommonLibSSE-NG, which is licensed GPL-3.0-or-later
+WITH its "Modding Exception" and "GPL-3.0 Linking Exception (with Corresponding
+Source)" (CommonLibSSE-NG-EXCEPTIONS.md). A plugin that statically links it must
+itself be GPL-3.0-or-later, so this one is.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+Corresponding Source (GPL section 6):
+- This plugin: https://github.com/Tonycubed2/Ward360TweaksSOT
+  (folder SOTWardAngle: src, CMakeLists.txt, CMakePresets.json, vcpkg.json,
+  vcpkg-configuration.json). The DLL in each release is built from the source
+  in the commit that adds that release.
+- CommonLibSSE-NG 16.2.0, unmodified:
+  https://github.com/alandtse/CommonLibSSE-NG/tree/v16.2.0
+- Other libraries come from vcpkg at the baseline in vcpkg-configuration.json.
+This source is offered for as long as this release is offered on Nexus Mods,
+and for at least three years after.
+
+Third-party code compiled into the DLL, with their notices:
+- CommonLibSSE-NG 16.2.0  GPL-3.0-or-later + exceptions  COPYING-GPL-3.0.txt,
+                          CommonLibSSE-NG-EXCEPTIONS.md,
+                          CommonLibSSE-NG-original-MIT.txt (original code)
+- Hacker Disassembler Engine 64 (in CommonLibSSE-NG)  BSD  hde64.txt
+- spdlog                  MIT                            spdlog.txt
+- {fmt}                   MIT                            fmt.txt
+- DirectXTK               MIT                            directxtk.txt
+- DirectXMath             MIT                            directxmath.txt
+- Xbyak                   BSD-3-Clause                   xbyak.txt
+
+
+2. Everything else (360WardTweaksSOT.esp, scripts and script source,
+   360 ward tweaks_DISTR.ini, SOTWardAngle.ini, documentation)
+--------------------------------------------------------------------
+Copyright (C) 2025-2026 tonycubed2. Use, upload and modification follow the
+permissions on the Nexus Mods page above.
+
+
+Other authors' content
+----------------------
+- Meshes\wardtweaks\wardbodyfx.nif is Bethesda's original Skyrim ward mesh,
+  placed under a new path so it can be used beside 360 Ward's mesh. Skyrim and
+  its assets belong to Bethesda Softworks / ZeniMax Media and are used under
+  Bethesda's terms for mods.
+- 360 Ward by Averoze (Nexus 156225) is required, not included. This patch
+  uses 360 Ward.esp as a master and its SphereWard script, under that mod's
+  asset use permission ("allowed ... as long as you credit me"). No 360 Ward
+  file is included or changed. Mesh credit (via 360 Ward): kittytail.
+- Perfectly Valid Wards by GabonZ (Nexus 153401) is required, not included.
+  No Perfectly Valid Wards file is included or changed. SOTWardAngle.dll
+  changes one angle check in Perfectly Valid Wards' code in memory while the
+  game runs.
+- SKSE, Address Library, SkyUI and Spell Perk Item Distributor are required,
+  not included.
+
+
+AI use
+------
+Version 5 and later were made with help from Claude (Anthropic): the
+SOTWardAngle.dll source, documentation and workflows. See AI-DISCLOSURE.txt.

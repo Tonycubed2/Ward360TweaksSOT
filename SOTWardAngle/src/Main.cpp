@@ -29,7 +29,7 @@
 #include <Windows.h>
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 5, 0, 0, 0 },
+	.Version = REL::Version{ 7, 0, 0, 0 },
 	.Name = "SOTWardAngle"sv,
 	.Author = "tonycubed2"sv,
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
@@ -40,9 +40,13 @@ namespace
 	constexpr auto kPatchPlugin = "360WardTweaksSOT.esp"sv;
 	constexpr auto kPVWModule = L"PerfectlyValidWards.dll";
 
-	// Front-facing ward effects in 360WardTweaksSOT.esp (used when Restoration < RestorationLevel):
-	// WardConcSelf0Dup, WardConcSelf25Dup, WardConcSelf50Dup, WardConcSelf75Dup, ShieldConcSelfDUP
-	constexpr std::array<RE::FormID, 5> kFrontEffectIDs{ 0xD71, 0xD72, 0xD73, 0xD75, 0xD76 };
+	// Front-facing ward effects in 360WardTweaksSOT.esp (used when Restoration < RestorationLevel).
+	// The patch comes in two files with the same plugin name; each has its own form IDs.
+	// Main file: WardConcSelf0Dup, WardConcSelf25Dup, WardConcSelf50Dup, WardConcSelf75Dup, ShieldConcSelfDUP
+	constexpr std::array<RE::FormID, 5> kFrontEffectIDsMain{ 0xD71, 0xD72, 0xD73, 0xD75, 0xD76 };
+	// Mysticism file: MAG_WardConcSelf75Dup, 0Dup, 0DualCastDUP, 100DUP, 25Dup, 25DualCastDUP, 75DualCastDUP,
+	// 50Dup, 50DualCastDUP, DUPLICATE101, ShieldConcSelfDUPLICATE001
+	constexpr std::array<RE::FormID, 11> kFrontEffectIDsMysticism{ 0x803, 0x804, 0x805, 0x806, 0x808, 0x809, 0x80A, 0x80B, 0x80C, 0x80D, 0xD70 };
 
 	using HeadingFn = float (*)(RE::TESObjectREFR*, const RE::NiPoint3&, bool);
 
@@ -226,7 +230,12 @@ namespace
 			SKSE::log::warn("{} is not active; front-facing wards will not be limited", kPatchPlugin);
 			return;
 		}
-		for (auto id : kFrontEffectIDs) {
+		// Which file is installed: the main file has 0xD71, the Mysticism file has 0x804 (and no 0xD71).
+		const bool mysticism = data->LookupForm<RE::EffectSetting>(0xD71, kPatchPlugin) == nullptr &&
+		                       data->LookupForm<RE::EffectSetting>(0x804, kPatchPlugin) != nullptr;
+		SKSE::log::info("{} is the {} file", kPatchPlugin, mysticism ? "Mysticism" : "main");
+		const std::span<const RE::FormID> ids = mysticism ? std::span<const RE::FormID>(kFrontEffectIDsMysticism) : std::span<const RE::FormID>(kFrontEffectIDsMain);
+		for (auto id : ids) {
 			if (auto* effect = data->LookupForm<RE::EffectSetting>(id, kPatchPlugin)) {
 				g_frontEffects.insert(effect);
 				SKSE::log::info("Front-facing effect: {} [{:08X}]", effect->GetFullName(), effect->GetFormID());
@@ -252,7 +261,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 	SKSE::Init(a_skse);
 	spdlog::set_level(spdlog::level::info);
 	spdlog::flush_on(spdlog::level::info);
-	SKSE::log::info("SOT Ward Angle 5 loading; game runtime {}", REL::Module::get().version().string());
+	SKSE::log::info("SOT Ward Angle 7 loading; game runtime {}", REL::Module::get().version().string());
 	ReadSettings();
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	return true;

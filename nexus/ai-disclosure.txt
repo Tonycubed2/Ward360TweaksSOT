@@ -8,6 +8,7 @@ What the AI did:
 - Compared 360 Ward version 4 and version 6 file by file to confirm the update did not break this patch.
 - Read the Perfectly Valid Wards plugin in a disassembler to find how it decides the blocking angle.
 - Wrote the C++ source of SOTWardAngle.dll, the SKSE plugin that makes wards front-facing below the MCM Restoration level and full 360 degrees at or above it. The full source is public on GitHub under the GPL-3.0.
+- Fixed three records in the Mysticism version's ESP and its SPID line.
 - Wrote the README, the mod page description, the changelog, the license notices and the GitHub upload workflows.
 
 What was not made by AI:

@@ -36,9 +36,11 @@ Perfectly Valid Wards uses one global blocking angle for every ward. `SOTWardAng
 
 | Folder | Contents |
 |---|---|
-| `mod/` | The mod exactly as installed (ESP, scripts and script source, mesh, SPID file, DLL and INI) |
+| `mod/` | Main file, exactly as installed (ESP, scripts and script source, mesh, SPID file, DLL and INI) |
+| `mod-mysticism/` | Mysticism file (for 360 Ward's Mysticism option and Mysticism 2.5) |
 | `SOTWardAngle/` | Source of `SOTWardAngle.dll` (CommonLibSSE-NG) |
-| `release/Ward360TweaksSOT.zip` | The file uploaded to Nexus |
+| `release/Ward360TweaksSOT.zip` | Main file uploaded to Nexus |
+| `release/Ward360TweaksSOT-Mysticism.zip` | Mysticism file uploaded to Nexus |
 | `VERSION` | Version number shown on Nexus |
 | `CHANGELOG.txt` | Changelog posted to Nexus, one line per change |
 

@@ -1,3 +1,3 @@
-Added full license and credit files (Licenses\Ward360TweaksSOT): SOTWardAngle.dll is GPL-3.0-or-later as CommonLibSSE-NG requires, with notices for every library built into it and a link to the complete source.
-Added an AI disclosure (AI-DISCLOSURE.txt) explaining how AI helped make version 5.
-No gameplay changes from version 5.
+Mysticism file updated for Mysticism 2.5 and 360 Ward 6, and now includes SOTWardAngle.dll (front-facing blocking below the MCM level) and the license files.
+Mysticism file fixes: Lesser Ward uses Mysticism 2.5's cost perk again (the old patch put back the previous one); left-hand Lesser Ward no longer keeps the front shield effect above the MCM level; left-hand Greater Ward's front shield is 225 like the 360 one; the Scroll of 360 Ward is now really given to mage NPCs (the SPID line pointed to a form that does not exist); the SEQ file now starts the MCM quest correctly when the patch is added to an existing save.
+SOTWardAngle.dll recognizes both the main file and the Mysticism file.
